@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MathSolve - 25 Maths Programs</title>
+
+<style>
+
+/* =========================
+   BASIC RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: #1e3a8a;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.start-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: white;
+    color: #1e3a8a;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 50px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: #1e3a8a;
+}
+
+/* =========================
+   TOPIC GRID
+========================= */
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.topic-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.topic-card h3 {
+    margin-bottom: 10px;
+    color: #1e3a8a;
+}
+
+.topic-card button {
+    margin-top: 12px;
+}
+
+/* =========================
+   CALCULATOR
+========================= */
+
+.calculator {
+    background: white;
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.calculator h3 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.formula {
+    background: #eef4ff;
+    padding: 12px;
+    border-left: 5px solid #2563eb;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f0fdf4;
+    border-left: 5px solid #16a34a;
+    border-radius: 6px;
+    min-height: 50px;
+}
+
+.step {
+    margin: 7px 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+.dark {
+    background: #111827;
+    color: #eee;
+}
+
+.dark .calculator,
+.dark .topic-card {
+    background: #1f2937;
+    color: white;
+}
+
+.dark .section-title h2,
+.dark .calculator h3,
+.dark .topic-card h3 {
+    color: #60a5fa;
+}
+
+.dark .formula {
+    background: #374151;
+}
+
+.dark input,
+.dark select {
+    background: #374151;
+    color: white;
+    border-color: #555;
+}
+
+.dark .result {
+    background: #064e3b;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px) {
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .calculator {
+        padding: 20px;
+    }
+}
+
+
+/* =========================
+   ENHANCED THEME + INTERACTIVE UI
+========================= */
+
+:root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #222;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-dark: #1e3a8a;
+    --formula-bg: #eef4ff;
+    --result-bg: #f0fdf4;
+    --border: #d1d5db;
+    --shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s ease, color .3s ease;
+}
+
+header {
+    box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+nav a {
+    padding: 8px 10px;
+    border-radius: 7px;
+    transition: background .2s ease, color .2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    background: rgba(255,255,255,.18);
+    text-decoration: none;
+}
+
+.theme-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: 14px;
+}
+
+.theme-select {
+    width: auto;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.12);
+    color: white;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.theme-select option {
+    color: #111827;
+    background: white;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.4);
+    padding: 8px 12px;
+}
+
+.topic-card,
+.calculator {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease, background .3s ease;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}
+
+.topic-card button {
+    transition: transform .15s ease;
+}
+
+.topic-card button:active,
+button:active {
+    transform: scale(.97);
+}
+
+.formula {
+    background: var(--formula-bg);
+}
+
+.result {
+    background: var(--result-bg);
+}
+
+body.dark-mode {
+    --bg: #0b1120;
+    --surface: #172033;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-dark: #1e40af;
+    --formula-bg: #263449;
+    --result-bg: #064e3b;
+    --border: #475569;
+}
+
+body.dark-mode .topic-card,
+body.dark-mode .calculator {
+    color: var(--text);
+}
+
+body.dark-mode .formula {
+    color: #e5e7eb;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #263449;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+body.dark-mode input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .section-title p {
+    color: #cbd5e1;
+}
+
+body.dark-mode footer {
+    background: #020617;
+}
+
+body.dark-mode .theme-select {
+    color: white;
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: #60a5fa;
+    z-index: 2000;
+    transition: width .05s linear;
+}
+
+.breadcrumb {
+    width: 90%;
+    max-width: 1200px;
+    margin: 18px auto 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.topic-search-wrap {
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+.topic-search-wrap input {
+    margin: 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+
+.topic-card.hidden {
+    display: none;
+}
+
+.topic-count {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.calculator:target {
+    outline: 3px solid rgba(37,99,235,.25);
+    animation: highlightTopic 1.2s ease;
+}
+
+@keyframes highlightTopic {
+    0% { transform: scale(1.01); }
+    100% { transform: scale(1); }
+}
+
+.calculator-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.calculator-nav button {
+    flex: 1;
+    min-width: 130px;
+}
+
+.back-topics {
+    background: #64748b;
+}
+
+.back-topics:hover {
+    background: #475569;
+}
+
+.back-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    padding: 0;
+    display: none;
+    z-index: 1500;
+    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
+
+.back-top.show {
+    display: block;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 120px);
+    background: #111827;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    z-index: 3000;
+    opacity: 0;
+    transition: all .3s ease;
+    pointer-events: none;
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    header nav {
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 8px;
+    }
+
+    header nav.open {
+        display: flex;
+    }
+
+    nav a {
+        margin: 0;
+        text-align: center;
+    }
+
+    .theme-controls {
+        margin-left: auto;
+    }
+
+    .theme-select {
+        max-width: 125px;
+    }
+
+    .calculator-nav {
+        flex-direction: column;
+    }
+
+    .calculator-nav button {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="logo">MathSolve</div>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation">
+        ☰
+    </button>
+
+    <nav id="mainNav">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#topics" data-nav="topics">Topics</a>
+        <a href="#calculators" data-nav="calculators">Programs</a>
+        <a href="#about" data-nav="about">About</a>
+    </nav>
+
+    <div class="theme-controls">
+        <label for="themeSelect" style="color:white;font-weight:bold;">Theme</label>
+        <select id="themeSelect" class="theme-select" aria-label="Choose theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+        </select>
+    </div>
+
+</header>
+
+<div class="breadcrumb" id="breadcrumb">
+    <a href="#home">Home</a> <span>›</span> <span>Maths Topics</span>
+</div>
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section class="hero" id="home">
+
+    <h1>MathSolve</h1>
+
+    <p>
+         Maths Topics with Step-by-Step Solutions
+    </p>
+
+    <a href="#topics" class="start-btn">
+        Start Solving
+    </a>
+
+</section>
+
+
+<!-- =========================
+     TOPICS
+========================= -->
+
+<section id="topics">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2> Maths Topics</h2>
+
+<p>Select any topic to start.</p>
+
+</div>
+
+<div class="topic-search-wrap">
+    <input
+        id="topicSearch"
+        type="search"
+        placeholder="Search a maths topic... (e.g. trigonometry, probability)"
+        aria-label="Search maths topics">
+    <div class="topic-count" id="topicCount">25 topics available</div>
+</div>
+
+<div class="topic-grid">
+
+<div class="topic-card">
+<h3>1. Arithmetic</h3>
+<button onclick="goTo('arithmetic')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>2. Fractions</h3>
+<button onclick="goTo('fractions')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>3. Percentages</h3>
+<button onclick="goTo('percentage')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>4. Ratio & Proportion</h3>
+<button onclick="goTo('ratio')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>5. Exponents</h3>
+<button onclick="goTo('powers')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>6. Square & Cube Roots</h3>
+<button onclick="goTo('roots')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>7. Linear Equation</h3>
+<button onclick="goTo('linear')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>8. Simultaneous Equations</h3>
+<button onclick="goTo('simultaneous')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>9. Quadratic Equation</h3>
+<button onclick="goTo('quadratic')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>10. Polynomials</h3>
+<button onclick="goTo('polynomial')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>11. Sequences & Series</h3>
+<button onclick="goTo('sequence')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>12. Logarithms</h3>
+<button onclick="goTo('logarithm')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>13. Trigonometry</h3>
+<button onclick="goTo('trigonometry')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>14. Inverse Trigonometry</h3>
+<button onclick="goTo('inverse')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>15. Geometry</h3>
+<button onclick="goTo('geometry')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>16. Coordinate Geometry</h3>
+<button onclick="goTo('coordinate')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>17. Mensuration</h3>
+<button onclick="goTo('mensuration')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>18. Matrices</h3>
+<button onclick="goTo('matrix')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>19. Determinants</h3>
+<button onclick="goTo('determinant')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>20. Probability</h3>
+<button onclick="goTo('probability')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>21. Statistics</h3>
+<button onclick="goTo('statistics')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>22. Permutation & Combination</h3>
+<button onclick="goTo('permutation')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>23. Differentiation</h3>
+<button onclick="goTo('differentiation')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>24. Integration</h3>
+<button onclick="goTo('integration')">Open</button>
+</div>
+
+<div class="topic-card">
+<h3>25. Complex Numbers</h3>
+<button onclick="goTo('complex')">Open</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CALCULATORS
+========================= -->
+
+<section id="calculators">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Working Maths Programs</h2>
+<p>Enter values and press Calculate.</p>
+</div>
+
+
+<!-- 1 ARITHMETIC -->
+
+<div class="calculator" id="arithmetic">
+
+<h3>1. Arithmetic</h3>
+
+<div class="formula">
+Basic operations: Addition, Subtraction, Multiplication and Division
+</div>
+
+<input id="arithA" type="number" placeholder="Enter first number">
+
+<input id="arithB" type="number" placeholder="Enter second number">
+
+<select id="arithOp">
+<option value="+">Addition (+)</option>
+<option value="-">Subtraction (-)</option>
+<option value="*">Multiplication (×)</option>
+<option value="/">Division (÷)</option>
+</select>
+
+<button onclick="calculateArithmetic()">
+Calculate
+</button>
+
+<div class="result" id="arithResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 2 FRACTIONS -->
+
+<div class="calculator" id="fractions">
+
+<h3>2. Fractions</h3>
+
+<div class="formula">
+a/b + c/d = (ad + bc) / bd
+</div>
+
+<input id="fA" type="number" placeholder="First numerator">
+
+<input id="fB" type="number" placeholder="First denominator">
+
+<input id="fC" type="number" placeholder="Second numerator">
+
+<input id="fD" type="number" placeholder="Second denominator">
+
+<select id="fractionOp">
+<option value="+">Add</option>
+<option value="-">Subtract</option>
+<option value="*">Multiply</option>
+<option value="/">Divide</option>
+</select>
+
+<button onclick="calculateFraction()">
+Calculate
+</button>
+
+<div class="result" id="fractionResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 3 PERCENTAGE -->
+
+<div class="calculator" id="percentage">
+
+<h3>3. Percentage</h3>
+
+<div class="formula">
+Percentage = (Part / Whole) × 100
+</div>
+
+<input id="percentPart" type="number" placeholder="Enter part">
+
+<input id="percentWhole" type="number" placeholder="Enter whole">
+
+<button onclick="calculatePercentage()">
+Calculate
+</button>
+
+<div class="result" id="percentResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 4 RATIO -->
+
+<div class="calculator" id="ratio">
+
+<h3>4. Ratio & Proportion</h3>
+
+<div class="formula">
+Ratio = a : b
+</div>
+
+<input id="ratioA" type="number" placeholder="Enter first number">
+
+<input id="ratioB" type="number" placeholder="Enter second number">
+
+<button onclick="calculateRatio()">
+Simplify Ratio
+</button>
+
+<div class="result" id="ratioResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 5 POWERS -->
+
+<div class="calculator" id="powers">
+
+<h3>5. Exponents / Powers</h3>
+
+<div class="formula">
+aⁿ = a × a × ... × a
+</div>
+
+<input id="powerBase" type="number" placeholder="Enter base">
+
+<input id="powerExponent" type="number" placeholder="Enter exponent">
+
+<button onclick="calculatePower()">
+Calculate
+</button>
+
+<div class="result" id="powerResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 6 ROOTS -->
+
+<div class="calculator" id="roots">
+
+<h3>6. Square & Cube Roots</h3>
+
+<input id="rootNumber" type="number" placeholder="Enter number">
+
+<select id="rootType">
+<option value="square">Square Root</option>
+<option value="cube">Cube Root</option>
+</select>
+
+<button onclick="calculateRoot()">
+Calculate
+</button>
+
+<div class="result" id="rootResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 7 LINEAR -->
+
+<div class="calculator" id="linear">
+
+<h3>7. Linear Equation</h3>
+
+<div class="formula">
+ax + b = 0
+</div>
+
+<input id="linearA" type="number" placeholder="Enter a">
+
+<input id="linearB" type="number" placeholder="Enter b">
+
+<button onclick="calculateLinear()">
+Solve
+</button>
+
+<div class="result" id="linearResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 8 SIMULTANEOUS -->
+
+<div class="calculator" id="simultaneous">
+
+<h3>8. Simultaneous Equations</h3>
+
+<div class="formula">
+a₁x + b₁y = c₁<br>
+a₂x + b₂y = c₂
+</div>
+
+<input id="sA1" type="number" placeholder="a1">
+
+<input id="sB1" type="number" placeholder="b1">
+
+<input id="sC1" type="number" placeholder="c1">
+
+<input id="sA2" type="number" placeholder="a2">
+
+<input id="sB2" type="number" placeholder="b2">
+
+<input id="sC2" type="number" placeholder="c2">
+
+<button onclick="calculateSimultaneous()">
+Solve
+</button>
+
+<div class="result" id="simResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 9 QUADRATIC -->
+
+<div class="calculator" id="quadratic">
+
+<h3>9. Quadratic Equation</h3>
+
+<div class="formula">
+ax² + bx + c = 0
+</div>
+
+<input id="qA" type="number" placeholder="a">
+
+<input id="qB" type="number" placeholder="b">
+
+<input id="qC" type="number" placeholder="c">
+
+<button onclick="calculateQuadratic()">
+Solve
+</button>
+
+<div class="result" id="quadraticResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 10 POLYNOMIAL -->
+
+<div class="calculator" id="polynomial">
+
+<h3>10. Polynomial</h3>
+
+<div class="formula">
+For ax² + bx + c, calculate value for x.
+</div>
+
+<input id="polyA" type="number" placeholder="a">
+
+<input id="polyB" type="number" placeholder="b">
+
+<input id="polyC" type="number" placeholder="c">
+
+<input id="polyX" type="number" placeholder="x">
+
+<button onclick="calculatePolynomial()">
+Calculate
+</button>
+
+<div class="result" id="polyResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 11 SEQUENCE -->
+
+<div class="calculator" id="sequence">
+
+<h3>11. Arithmetic Sequence</h3>
+
+<div class="formula">
+aₙ = a + (n - 1)d
+</div>
+
+<input id="seqA" type="number" placeholder="First term (a)">
+
+<input id="seqD" type="number" placeholder="Common difference (d)">
+
+<input id="seqN" type="number" placeholder="Term number (n)">
+
+<button onclick="calculateSequence()">
+Calculate
+</button>
+
+<div class="result" id="seqResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 12 LOG -->
+
+<div class="calculator" id="logarithm">
+
+<h3>12. Logarithms</h3>
+
+<div class="formula">
+logₐ(x)
+</div>
+
+<input id="logBase" type="number" placeholder="Base">
+
+<input id="logNumber" type="number" placeholder="Number">
+
+<button onclick="calculateLog()">
+Calculate
+</button>
+
+<div class="result" id="logResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 13 TRIG -->
+
+<div class="calculator" id="trigonometry">
+
+<h3>13. Trigonometry</h3>
+
+<input id="trigAngle" type="number" placeholder="Angle in degrees">
+
+<select id="trigFunction">
+<option value="sin">sin</option>
+<option value="cos">cos</option>
+<option value="tan">tan</option>
+</select>
+
+<button onclick="calculateTrig()">
+Calculate
+</button>
+
+<div class="result" id="trigResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 14 INVERSE TRIG -->
+
+<div class="calculator" id="inverse">
+
+<h3>14. Inverse Trigonometry</h3>
+
+<input id="inverseValue" type="number" placeholder="Enter value between -1 and 1">
+
+<select id="inverseFunction">
+<option value="asin">sin⁻¹</option>
+<option value="acos">cos⁻¹</option>
+<option value="atan">tan⁻¹</option>
+</select>
+
+<button onclick="calculateInverseTrig()">
+Calculate
+</button>
+
+<div class="result" id="inverseResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 15 GEOMETRY -->
+
+<div class="calculator" id="geometry">
+
+<h3>15. Geometry - Circle</h3>
+
+<div class="formula">
+Area = πr²<br>
+Circumference = 2πr
+</div>
+
+<input id="geoRadius" type="number" placeholder="Enter radius">
+
+<button onclick="calculateGeometry()">
+Calculate
+</button>
+
+<div class="result" id="geoResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 16 COORDINATE -->
+
+<div class="calculator" id="coordinate">
+
+<h3>16. Coordinate Geometry</h3>
+
+<div class="formula">
+Distance = √[(x₂-x₁)² + (y₂-y₁)²]
+</div>
+
+<input id="x1" type="number" placeholder="x1">
+
+<input id="y1" type="number" placeholder="y1">
+
+<input id="x2" type="number" placeholder="x2">
+
+<input id="y2" type="number" placeholder="y2">
+
+<button onclick="calculateDistance()">
+Calculate Distance
+</button>
+
+<div class="result" id="coordinateResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 17 MENSURATION -->
+
+<div class="calculator" id="mensuration">
+
+<h3>17. Mensuration - Rectangle</h3>
+
+<div class="formula">
+Area = length × width<br>
+Perimeter = 2(length + width)
+</div>
+
+<input id="rectLength" type="number" placeholder="Length">
+
+<input id="rectWidth" type="number" placeholder="Width">
+
+<button onclick="calculateMensuration()">
+Calculate
+</button>
+
+<div class="result" id="mensurationResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 18 MATRIX -->
+
+<div class="calculator" id="matrix">
+
+<h3>18. Matrix - 2 × 2 Addition</h3>
+
+<input id="m11" type="number" placeholder="A11">
+
+<input id="m12" type="number" placeholder="A12">
+
+<input id="m21" type="number" placeholder="A21">
+
+<input id="m22" type="number" placeholder="A22">
+
+<input id="n11" type="number" placeholder="B11">
+
+<input id="n12" type="number" placeholder="B12">
+
+<input id="n21" type="number" placeholder="B21">
+
+<input id="n22" type="number" placeholder="B22">
+
+<button onclick="calculateMatrix()">
+Add Matrices
+</button>
+
+<div class="result" id="matrixResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 19 DETERMINANT -->
+
+<div class="calculator" id="determinant">
+
+<h3>19. Determinant - 2 × 2</h3>
+
+<div class="formula">
+|a b|<br>
+|c d| = ad - bc
+</div>
+
+<input id="detA" type="number" placeholder="a">
+
+<input id="detB" type="number" placeholder="b">
+
+<input id="detC" type="number" placeholder="c">
+
+<input id="detD" type="number" placeholder="d">
+
+<button onclick="calculateDeterminant()">
+Calculate
+</button>
+
+<div class="result" id="detResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 20 PROBABILITY -->
+
+<div class="calculator" id="probability">
+
+<h3>20. Probability</h3>
+
+<div class="formula">
+P(E) = Favorable outcomes / Total outcomes
+</div>
+
+<input id="fav" type="number" placeholder="Favorable outcomes">
+
+<input id="total" type="number" placeholder="Total outcomes">
+
+<button onclick="calculateProbability()">
+Calculate
+</button>
+
+<div class="result" id="probResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 21 STATISTICS -->
+
+<div class="calculator" id="statistics">
+
+<h3>21. Statistics - Mean</h3>
+
+<div class="formula">
+Mean = Sum of values / Number of values
+</div>
+
+<input id="statsNumbers"
+       type="text"
+       placeholder="Example: 10,20,30,40">
+
+<button onclick="calculateStatistics()">
+Calculate Mean
+</button>
+
+<div class="result" id="statsResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 22 PERMUTATION -->
+
+<div class="calculator" id="permutation">
+
+<h3>22. Permutation & Combination</h3>
+
+<div class="formula">
+nPr = n! / (n-r)!<br>
+nCr = n! / [r!(n-r)!]
+</div>
+
+<input id="pcN" type="number" placeholder="n">
+
+<input id="pcR" type="number" placeholder="r">
+
+<select id="pcType">
+<option value="p">Permutation (nPr)</option>
+<option value="c">Combination (nCr)</option>
+</select>
+
+<button onclick="calculatePC()">
+Calculate
+</button>
+
+<div class="result" id="pcResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 23 DIFFERENTIATION -->
+
+<div class="calculator" id="differentiation">
+
+<h3>23. Differentiation</h3>
+
+<div class="formula">
+For y = axⁿ, dy/dx = an xⁿ⁻¹
+</div>
+
+<input id="diffA" type="number" placeholder="Coefficient a">
+
+<input id="diffN" type="number" placeholder="Power n">
+
+<button onclick="calculateDifferentiation()">
+Differentiate
+</button>
+
+<div class="result" id="diffResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 24 INTEGRATION -->
+
+<div class="calculator" id="integration">
+
+<h3>24. Integration</h3>
+
+<div class="formula">
+∫ axⁿ dx = [a/(n+1)]xⁿ⁺¹ + C
+</div>
+
+<input id="intA" type="number" placeholder="Coefficient a">
+
+<input id="intN" type="number" placeholder="Power n">
+
+<button onclick="calculateIntegration()">
+Integrate
+</button>
+
+<div class="result" id="intResult">
+Result will appear here.
+</div>
+
+</div>
+
+
+<!-- 25 COMPLEX -->
+
+<div class="calculator" id="complex">
+
+<h3>25. Complex Numbers</h3>
+
+<div class="formula">
+(a + bi) + (c + di)
+= (a+c) + (b+d)i
+</div>
+
+<input id="complexA" type="number" placeholder="Real part of first number">
+
+<input id="complexB" type="number" placeholder="Imaginary part of first number">
+
+<input id="complexC" type="number" placeholder="Real part of second number">
+
+<input id="complexD" type="number" placeholder="Imaginary part of second number">
+
+<button onclick="calculateComplex()">
+Add Complex Numbers
+</button>
+
+<div class="result" id="complexResult">
+Result will appear here.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>About MathSolve</h2>
+
+<p>
+MathSolve is a simple mathematics learning website
+containing 25 working mathematical programs.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<p>© 2026 MathSolve</p>
+
+<p>25 Maths Programs | Learn • Calculate • Understand</p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   INTERACTIVE THEME
+========================= */
+
+const themeSelect = document.getElementById("themeSelect");
+const savedTheme = localStorage.getItem("mathsolve-theme") || "system";
+
+function applyTheme(theme) {
+    const dark =
+        theme === "dark" ||
+        (theme === "system" &&
+         window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+    document.body.classList.toggle("dark-mode", dark);
+    themeSelect.value = theme;
+}
+
+themeSelect.value = savedTheme;
+applyTheme(savedTheme);
+
+themeSelect.addEventListener("change", () => {
+    const theme = themeSelect.value;
+    localStorage.setItem("mathsolve-theme", theme);
+    applyTheme(theme);
+    showToast(
+        theme === "dark" ? "Dark mode enabled 🌙" :
+        theme === "light" ? "Light mode enabled ☀️" :
+        "System theme enabled 🖥️"
+    );
+});
+
+window.matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", () => {
+        if ((localStorage.getItem("mathsolve-theme") || "system") === "system") {
+            applyTheme("system");
+        }
+    });
+
+
+/* =========================
+   MOBILE NAVIGATION
+========================= */
+
+const menuBtn = document.getElementById("menuBtn");
+const mainNav = document.getElementById("mainNav");
+
+menuBtn.addEventListener("click", () => {
+    mainNav.classList.toggle("open");
+    menuBtn.textContent = mainNav.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll("#mainNav a").forEach(link => {
+    link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuBtn.textContent = "☰";
+    });
+});
+
+
+/* =========================
+   SMART RELATIVE NAVIGATION
+========================= */
+
+const calculators = [...document.querySelectorAll(".calculator")];
+
+calculators.forEach((card, index) => {
+    const navBox = document.createElement("div");
+    navBox.className = "calculator-nav";
+
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.textContent = index === 0
+        ? "← Topics"
+        : "← Previous Topic";
+
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "back-topics";
+    back.textContent = "Topics List";
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.textContent = index === calculators.length - 1
+        ? "Next: Home →"
+        : "Next Topic →";
+
+    previous.addEventListener("click", () => {
+        if (index === 0) {
+            document.getElementById("topics").scrollIntoView({
+                behavior: "smooth"
+            });
+        } else {
+            calculators[index - 1].scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+            history.replaceState(null, "", "#" + calculators[index - 1].id);
+        }
+    });
+
+    back.addEventListener("click", () => {
+        document.getElementById("topics").scrollIntoView({
+            behavior: "smooth"
+        });
+        history.replaceState(null, "", "#topics");
+    });
+
+    next.addEventListener("click", () => {
+        if (index === calculators.length - 1) {
+            document.getElementById("home").scrollIntoView({
+                behavior: "smooth"
+            });
+            history.replaceState(null, "", "#home");
+        } else {
+            calculators[index + 1].scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+            history.replaceState(null, "", "#" + calculators[index + 1].id);
+        }
+    });
+
+    navBox.append(previous, back, next);
+    card.appendChild(navBox);
+});
+
+
+/* =========================
+   TOPIC SEARCH
+========================= */
+
+const topicSearch = document.getElementById("topicSearch");
+const topicCards = [...document.querySelectorAll(".topic-card")];
+const topicCount = document.getElementById("topicCount");
+
+topicSearch.addEventListener("input", () => {
+    const query = topicSearch.value.trim().toLowerCase();
+    let visible = 0;
+
+    topicCards.forEach(card => {
+        const match = card.textContent.toLowerCase().includes(query);
+        card.classList.toggle("hidden", !match);
+        if (match) visible++;
+    });
+
+    topicCount.textContent =
+        query
+        ? `${visible} topic${visible === 1 ? "" : "s"} found`
+        : `${topicCards.length} topics available`;
+});
+
+
+/* =========================
+   ACTIVE NAVIGATION
+========================= */
+
+const navLinks = [...document.querySelectorAll("[data-nav]")];
+
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(link => {
+                link.classList.toggle("active", link.dataset.nav === id);
+            });
+
+            const labels = {
+                home: "Home",
+                topics: "Maths Topics",
+                calculators: "Working Programs",
+                about: "About MathSolve"
+            };
+
+            const breadcrumb = document.getElementById("breadcrumb");
+            if (breadcrumb && labels[id]) {
+                breadcrumb.innerHTML =
+                    `<a href="#home">Home</a> <span>›</span> <span>${labels[id]}</span>`;
+            }
+        }
+    });
+}, {
+    threshold: 0.25
+});
+
+["home", "topics", "calculators", "about"].forEach(id => {
+    const section = document.getElementById(id);
+    if (section) sectionObserver.observe(section);
+});
+
+
+/* =========================
+   SCROLL PROGRESS + BACK TOP
+========================= */
+
+const scrollProgress = document.getElementById("scrollProgress");
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+    const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const percent =
+        scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+
+    scrollProgress.style.width = percent + "%";
+    backTop.classList.toggle("show", window.scrollY > 500);
+});
+
+backTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+
+/* =========================
+   TOAST MESSAGE
+========================= */
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2200);
+}
+
+
+/* =========================
+   KEYBOARD NAVIGATION
+========================= */
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        mainNav.classList.remove("open");
+        menuBtn.textContent = "☰";
+        topicSearch.blur();
+    }
+
+    if (event.key === "/" &&
+        document.activeElement.tagName !== "INPUT" &&
+        document.activeElement.tagName !== "SELECT") {
+        event.preventDefault();
+        topicSearch.focus();
+    }
+});
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function goTo(id) {
+
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        history.replaceState(null, "", "#" + id);
+        showToast("Opened " + (element.querySelector("h3")?.textContent || "topic"));
+    }
+
+}
+
+
+/* =========================
+   HASH / DIRECT NAVIGATION
+========================= */
+
+function openHashTarget() {
+    const hash = window.location.hash.replace("#", "");
+    if (!hash) return;
+
+    const target = document.getElementById(hash);
+    if (target) {
+        setTimeout(() => {
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 150);
+    }
+}
+
+window.addEventListener("hashchange", openHashTarget);
+window.addEventListener("load", openHashTarget);
+
+
+/* =========================
+   HELPER
+========================= */
+
+function number(id) {
+
+    return Number(document.getElementById(id).value);
+
+}
+
+function factorial(n) {
+
+    if (n < 0) {
+        return NaN;
+    }
+
+    let result = 1;
+
+    for (let i = 1; i <= n; i++) {
+        result *= i;
+    }
+
+    return result;
+
+}
+
+
+/* =========================
+   1. ARITHMETIC
+========================= */
+
+function calculateArithmetic() {
+
+    let a = number("arithA");
+    let b = number("arithB");
+    let op = document.getElementById("arithOp").value;
+
+    let answer;
+
+    if (op === "+") {
+
+        answer = a + b;
+
+        document.getElementById("arithResult").innerHTML =
+        `
+        <div class="step">Step 1: First number = ${a}</div>
+        <div class="step">Step 2: Second number = ${b}</div>
+        <div class="step">Step 3: ${a} + ${b}</div>
+        <div class="step"><strong>Answer = ${answer}</strong></div>
+        `;
+
+    }
+
+    else if (op === "-") {
+
+        answer = a - b;
+
+        document.getElementById("arithResult").innerHTML =
+        `
+        <div class="step">Step 1: ${a} - ${b}</div>
+        <div class="step"><strong>Answer = ${answer}</strong></div>
+        `;
+
+    }
+
+    else if (op === "*") {
+
+        answer = a * b;
+
+        document.getElementById("arithResult").innerHTML =
+        `
+        <div class="step">Step 1: ${a} × ${b}</div>
+        <div class="step"><strong>Answer = ${answer}</strong></div>
+        `;
+
+    }
+
+    else {
+
+        if (b === 0) {
+
+            document.getElementById("arithResult").innerHTML =
+            "<strong>Cannot divide by zero.</strong>";
+
+            return;
+
+        }
+
+        answer = a / b;
+
+        document.getElementById("arithResult").innerHTML =
+        `
+        <div class="step">Step 1: ${a} ÷ ${b}</div>
+        <div class="step"><strong>Answer = ${answer}</strong></div>
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   2. FRACTIONS
+========================= */
+
+function calculateFraction() {
+
+    let a = number("fA");
+    let b = number("fB");
+    let c = number("fC");
+    let d = number("fD");
+
+    let op = document.getElementById("fractionOp").value;
+
+    if (b === 0 || d === 0) {
+
+        document.getElementById("fractionResult").innerHTML =
+        "Denominator cannot be zero.";
+
+        return;
+
+    }
+
+    let numerator;
+    let denominator;
+
+    if (op === "+") {
+
+        numerator = a * d + c * b;
+        denominator = b * d;
+
+    }
+
+    else if (op === "-") {
+
+        numerator = a * d - c * b;
+        denominator = b * d;
+
+    }
+
+    else if (op === "*") {
+
+        numerator = a * c;
+        denominator = b * d;
+
+    }
+
+    else {
+
+        if (c === 0) {
+
+            document.getElementById("fractionResult").innerHTML =
+            "Cannot divide by zero.";
+
+            return;
+
+        }
+
+        numerator = a * d;
+        denominator = b * c;
+
+    }
+
+    let g = Math.abs(greatestCommonDivisor(numerator, denominator));
+
+    numerator /= g;
+    denominator /= g;
+
+    document.getElementById("fractionResult").innerHTML =
+    `
+    <div class="step">First fraction = ${a}/${b}</div>
+    <div class="step">Second fraction = ${c}/${d}</div>
+    <div class="step">Numerator = ${numerator * g}</div>
+    <div class="step">Denominator = ${denominator * g}</div>
+    <div class="step"><strong>Simplified Answer = ${numerator}/${denominator}</strong></div>
+    `;
+
+}
+
+function greatestCommonDivisor(a, b) {
+
+    a = Math.abs(a);
+    b = Math.abs(b);
+
+    while (b !== 0) {
+
+        let temp = b;
+        b = a % b;
+        a = temp;
+
+    }
+
+    return a || 1;
+
+}
+
+
+/* =========================
+   3. PERCENTAGE
+========================= */
+
+function calculatePercentage() {
+
+    let part = number("percentPart");
+    let whole = number("percentWhole");
+
+    if (whole === 0) {
+
+        document.getElementById("percentResult").innerHTML =
+        "Whole cannot be zero.";
+
+        return;
+
+    }
+
+    let answer = (part / whole) * 100;
+
+    document.getElementById("percentResult").innerHTML =
+    `
+    <div class="step">Percentage = (Part / Whole) × 100</div>
+    <div class="step">= (${part} / ${whole}) × 100</div>
+    <div class="step"><strong>Answer = ${answer}%</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   4. RATIO
+========================= */
+
+function calculateRatio() {
+
+    let a = number("ratioA");
+    let b = number("ratioB");
+
+    if (a === 0 && b === 0) {
+
+        document.getElementById("ratioResult").innerHTML =
+        "Invalid ratio.";
+
+        return;
+
+    }
+
+    let gcd = greatestCommonDivisor(a, b);
+
+    let x = a / gcd;
+    let y = b / gcd;
+
+    document.getElementById("ratioResult").innerHTML =
+    `
+    <div class="step">Original ratio = ${a}:${b}</div>
+    <div class="step">GCD = ${gcd}</div>
+    <div class="step">Divide both terms by ${gcd}</div>
+    <div class="step"><strong>Simplified Ratio = ${x}:${y}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   5. POWER
+========================= */
+
+function calculatePower() {
+
+    let base = number("powerBase");
+    let exponent = number("powerExponent");
+
+    let answer = Math.pow(base, exponent);
+
+    document.getElementById("powerResult").innerHTML =
+    `
+    <div class="step">Base = ${base}</div>
+    <div class="step">Exponent = ${exponent}</div>
+    <div class="step">${base}<sup>${exponent}</sup></div>
+    <div class="step"><strong>Answer = ${answer}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   6. ROOT
+========================= */
+
+function calculateRoot() {
+
+    let n = number("rootNumber");
+    let type = document.getElementById("rootType").value;
+
+    if (type === "square") {
+
+        if (n < 0) {
+
+            document.getElementById("rootResult").innerHTML =
+            "Square root of a negative number is not a real number.";
+
+            return;
+
+        }
+
+        let answer = Math.sqrt(n);
+
+        document.getElementById("rootResult").innerHTML =
+        `
+        <div class="step">√${n}</div>
+        <div class="step"><strong>Answer = ${answer}</strong></div>
+        `;
+
+    }
+
+    else {
+
+        let answer = Math.cbrt(n);
+
+        document.getElementById("rootResult").innerHTML =
+        `
+        <div class="step">∛${n}</div>
+        <div class="step"><strong>Answer = ${answer}</strong></div>
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   7. LINEAR EQUATION
+========================= */
+
+function calculateLinear() {
+
+    let a = number("linearA");
+    let b = number("linearB");
+
+    if (a === 0) {
+
+        document.getElementById("linearResult").innerHTML =
+        "Coefficient a cannot be zero.";
+
+        return;
+
+    }
+
+    let x = -b / a;
+
+    document.getElementById("linearResult").innerHTML =
+    `
+    <div class="step">Equation: ${a}x + ${b} = 0</div>
+    <div class="step">${a}x = ${-b}</div>
+    <div class="step">x = ${-b}/${a}</div>
+    <div class="step"><strong>x = ${x}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   8. SIMULTANEOUS
+========================= */
+
+function calculateSimultaneous() {
+
+    let a1 = number("sA1");
+    let b1 = number("sB1");
+    let c1 = number("sC1");
+
+    let a2 = number("sA2");
+    let b2 = number("sB2");
+    let c2 = number("sC2");
+
+    let determinant = a1 * b2 - a2 * b1;
+
+    if (determinant === 0) {
+
+        document.getElementById("simResult").innerHTML =
+        "The equations do not have a unique solution.";
+
+        return;
+
+    }
+
+    let x = (c1 * b2 - c2 * b1) / determinant;
+
+    let y = (a1 * c2 - a2 * c1) / determinant;
+
+    document.getElementById("simResult").innerHTML =
+    `
+    <div class="step">Equation 1: ${a1}x + ${b1}y = ${c1}</div>
+    <div class="step">Equation 2: ${a2}x + ${b2}y = ${c2}</div>
+    <div class="step">Using elimination / Cramer's Rule:</div>
+    <div class="step"><strong>x = ${x}</strong></div>
+    <div class="step"><strong>y = ${y}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   9. QUADRATIC
+========================= */
+
+function calculateQuadratic() {
+
+    let a = number("qA");
+    let b = number("qB");
+    let c = number("qC");
+
+    if (a === 0) {
+
+        document.getElementById("quadraticResult").innerHTML =
+        "a cannot be zero for a quadratic equation.";
+
+        return;
+
+    }
+
+    let D = b * b - 4 * a * c;
+
+    if (D > 0) {
+
+        let x1 = (-b + Math.sqrt(D)) / (2 * a);
+        let x2 = (-b - Math.sqrt(D)) / (2 * a);
+
+        document.getElementById("quadraticResult").innerHTML =
+        `
+        <div class="step">Discriminant = b² - 4ac</div>
+        <div class="step">D = ${D}</div>
+        <div class="step">x₁ = ${x1}</div>
+        <div class="step">x₂ = ${x2}</div>
+        <div class="step"><strong>Two real solutions.</strong></div>
+        `;
+
+    }
+
+    else if (D === 0) {
+
+        let x = -b / (2 * a);
+
+        document.getElementById("quadraticResult").innerHTML =
+        `
+        <div class="step">D = 0</div>
+        <div class="step"><strong>Repeated solution x = ${x}</strong></div>
+        `;
+
+    }
+
+    else {
+
+        let real = -b / (2 * a);
+
+        let imaginary = Math.sqrt(-D) / Math.abs(2 * a);
+
+        document.getElementById("quadraticResult").innerHTML =
+        `
+        <div class="step">D = ${D}</div>
+        <div class="step">There are complex solutions.</div>
+        <div class="step"><strong>x₁ = ${real} + ${imaginary}i</strong></div>
+        <div class="step"><strong>x₂ = ${real} - ${imaginary}i</strong></div>
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   10. POLYNOMIAL
+========================= */
+
+function calculatePolynomial() {
+
+    let a = number("polyA");
+    let b = number("polyB");
+    let c = number("polyC");
+    let x = number("polyX");
+
+    let x2 = x * x;
+
+    let answer = a * x2 + b * x + c;
+
+    document.getElementById("polyResult").innerHTML =
+    `
+    <div class="step">Polynomial = ${a}x² + ${b}x + ${c}</div>
+    <div class="step">x = ${x}</div>
+    <div class="step">x² = ${x2}</div>
+    <div class="step">Substitute the value of x.</div>
+    <div class="step"><strong>Answer = ${answer}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   11. SEQUENCE
+========================= */
+
+function calculateSequence() {
+
+    let a = number("seqA");
+    let d = number("seqD");
+    let n = number("seqN");
+
+    let answer = a + (n - 1) * d;
+
+    document.getElementById("seqResult").innerHTML =
+    `
+    <div class="step">Formula: aₙ = a + (n - 1)d</div>
+    <div class="step">= ${a} + (${n} - 1) × ${d}</div>
+    <div class="step"><strong>${n}th term = ${answer}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   12. LOGARITHM
+========================= */
+
+function calculateLog() {
+
+    let base = number("logBase");
+    let n = number("logNumber");
+
+    if (base <= 0 || base === 1 || n <= 0) {
+
+        document.getElementById("logResult").innerHTML =
+        "Invalid logarithm values.";
+
+        return;
+
+    }
+
+    let answer = Math.log(n) / Math.log(base);
+
+    document.getElementById("logResult").innerHTML =
+    `
+    <div class="step">log base ${base} of ${n}</div>
+    <div class="step">Using change of base formula:</div>
+    <div class="step">log(${n}) / log(${base})</div>
+    <div class="step"><strong>Answer = ${answer}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   13. TRIGONOMETRY
+========================= */
+
+function calculateTrig() {
+
+    let angle = number("trigAngle");
+
+    let radians = angle * Math.PI / 180;
+
+    let fn = document.getElementById("trigFunction").value;
+
+    let answer;
+
+    if (fn === "sin") {
+
+        answer = Math.sin(radians);
+
+    }
+
+    else if (fn === "cos") {
+
+        answer = Math.cos(radians);
+
+    }
+
+    else {
+
+        answer = Math.tan(radians);
+
+    }
+
+    document.getElementById("trigResult").innerHTML =
+    `
+    <div class="step">Angle = ${angle}°</div>
+    <div class="step">Convert to radians = ${radians}</div>
+    <div class="step">${fn}(${angle}°)</div>
+    <div class="step"><strong>Answer = ${answer}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   14. INVERSE TRIG
+========================= */
+
+function calculateInverseTrig() {
+
+    let value = number("inverseValue");
+
+    if (value < -1 || value > 1) {
+
+        document.getElementById("inverseResult").innerHTML =
+        "For sin⁻¹ and cos⁻¹, value must be between -1 and 1.";
+
+        return;
+
+    }
+
+    let fn = document.getElementById("inverseFunction").value;
+
+    let answer;
+
+    if (fn === "asin") {
+
+        answer = Math.asin(value) * 180 / Math.PI;
+
+    }
+
+    else if (fn === "acos") {
+
+        answer = Math.acos(value) * 180 / Math.PI;
+
+    }
+
+    else {
+
+        answer = Math.atan(value) * 180 / Math.PI;
+
+    }
+
+    document.getElementById("inverseResult").innerHTML =
+    `
+    <div class="step">Input = ${value}</div>
+    <div class="step">Function = ${fn}</div>
+    <div class="step"><strong>Answer = ${answer}°</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   15. GEOMETRY
+========================= */
+
+function calculateGeometry() {
+
+    let r = number("geoRadius");
+
+    if (r < 0) {
+
+        document.getElementById("geoResult").innerHTML =
+        "Radius cannot be negative.";
+
+        return;
+
+    }
+
+    let area = Math.PI * r * r;
+
+    let circumference = 2 * Math.PI * r;
+
+    document.getElementById("geoResult").innerHTML =
+    `
+    <div class="step">Radius = ${r}</div>
+    <div class="step">Area = πr²</div>
+    <div class="step">Area = ${area}</div>
+    <div class="step">Circumference = 2πr</div>
+    <div class="step">Circumference = ${circumference}</div>
+    <div class="step"><strong>Area = ${area}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   16. COORDINATE
+========================= */
+
+function calculateDistance() {
+
+    let x1 = number("x1");
+    let y1 = number("y1");
+    let x2 = number("x2");
+    let y2 = number("y2");
+
+    let dx = x2 - x1;
+    let dy = y2 - y1;
+
+    let answer = Math.sqrt(dx * dx + dy * dy);
+
+    document.getElementById("coordinateResult").innerHTML =
+    `
+    <div class="step">x₂ - x₁ = ${dx}</div>
+    <div class="step">y₂ - y₁ = ${dy}</div>
+    <div class="step">Distance = √[(${dx})² + (${dy})²]</div>
+    <div class="step"><strong>Distance = ${answer}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   17. MENSURATION
+========================= */
+
+function calculateMensuration() {
+
+    let length = number("rectLength");
+    let width = number("rectWidth");
+
+    let area = length * width;
+
+    let perimeter = 2 * (length + width);
+
+    document.getElementById("mensurationResult").innerHTML =
+    `
+    <div class="step">Length = ${length}</div>
+    <div class="step">Width = ${width}</div>
+    <div class="step">Area = ${length} × ${width}</div>
+    <div class="step"><strong>Area = ${area}</strong></div>
+    <div class="step">Perimeter = 2(${length} + ${width})</div>
+    <div class="step"><strong>Perimeter = ${perimeter}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   18. MATRIX
+========================= */
+
+function calculateMatrix() {
+
+    let a11 = number("m11");
+    let a12 = number("m12");
+    let a21 = number("m21");
+    let a22 = number("m22");
+
+    let b11 = number("n11");
+    let b12 = number("n12");
+    let b21 = number("n21");
+    let b22 = number("n22");
+
+    let c11 = a11 + b11;
+    let c12 = a12 + b12;
+    let c21 = a21 + b21;
+    let c22 = a22 + b22;
+
+    document.getElementById("matrixResult").innerHTML =
+    `
+    <div class="step">C₁₁ = ${a11} + ${b11} = ${c11}</div>
+    <div class="step">C₁₂ = ${a12} + ${b12} = ${c12}</div>
+    <div class="step">C₂₁ = ${a21} + ${b21} = ${c21}</div>
+    <div class="step">C₂₂ = ${a22} + ${b22} = ${c22}</div>
+    <br>
+    <strong>
+    Result Matrix = 
+    [ ${c11} ${c12} ]<br>
+    [ ${c21} ${c22} ]
+    </strong>
+    `;
+
+}
+
+
+/* =========================
+   19. DETERMINANT
+========================= */
+
+function calculateDeterminant() {
+
+    let a = number("detA");
+    let b = number("detB");
+    let c = number("detC");
+    let d = number("detD");
+
+    let answer = a * d - b * c;
+
+    document.getElementById("detResult").innerHTML =
+    `
+    <div class="step">Determinant = ad - bc</div>
+    <div class="step">= (${a} × ${d}) - (${b} × ${c})</div>
+    <div class="step">= ${a*d} - ${b*c}</div>
+    <div class="step"><strong>Determinant = ${answer}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   20. PROBABILITY
+========================= */
+
+function calculateProbability() {
+
+    let favorable = number("fav");
+    let total = number("total");
+
+    if (total <= 0 || favorable < 0 || favorable > total) {
+
+        document.getElementById("probResult").innerHTML =
+        "Enter valid probability values.";
+
+        return;
+
+    }
+
+    let probability = favorable / total;
+
+    let percentage = probability * 100;
+
+    document.getElementById("probResult").innerHTML =
+    `
+    <div class="step">P(E) = Favorable / Total</div>
+    <div class="step">= ${favorable} / ${total}</div>
+    <div class="step"><strong>Probability = ${probability}</strong></div>
+    <div class="step"><strong>Percentage = ${percentage}%</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   21. STATISTICS
+========================= */
+
+function calculateStatistics() {
+
+    let text = document.getElementById("statsNumbers").value;
+
+    let values = text
+        .split(",")
+        .map(Number)
+        .filter(x => !isNaN(x));
+
+    if (values.length === 0) {
+
+        document.getElementById("statsResult").innerHTML =
+        "Enter numbers separated by commas.";
+
+        return;
+
+    }
+
+    let sum = values.reduce(
+        (total, value) => total + value,
+        0
+    );
+
+    let mean = sum / values.length;
+
+    document.getElementById("statsResult").innerHTML =
+    `
+    <div class="step">Values = ${values.join(", ")}</div>
+    <div class="step">Sum = ${sum}</div>
+    <div class="step">Number of values = ${values.length}</div>
+    <div class="step">Mean = ${sum} / ${values.length}</div>
+    <div class="step"><strong>Mean = ${mean}</strong></div>
+    `;
+
+}
+
+
+/* =========================
+   22. PERMUTATION
+========================= */
+
+function calculatePC() {
+
+    let n = number("pcN");
+    let r = number("pcR");
+
+    let type = document.getElementById("pcType").value;
+
+    if (
+        n < 0 ||
+        r < 0 ||
+        r > n ||
+        !Number.isInteger(n) ||
+        !Number.isInteger(r)
+    ) {
+
+        document.getElementById("pcResult").innerHTML =
+        "Enter valid whole numbers where n ≥ r.";
+
+        return;
+
+    }
+
+    let answer;
+
+    if (type === "p") {
+
+        answer = factorial(n) / factorial(n-r);
+
+        document.getElementById("pcResult").innerHTML =
+        `
+        <div class="step">nPr = n! / (n-r)!</div>
+        <div class="step">= ${n}! / (${n}-${r})!</div>
+        <div class="step"><strong>nPr = ${answer}</strong></div>
+        `;
+
+    }
+
+    else {
+
+        answer =
+        factorial(n) /
+        (factorial(r) * factorial(n-r));
+
+        document.getElementById("pcResult").innerHTML =
+        `
+        <div class="step">nCr = n! / [r!(n-r)!]</div>
+        <div class="step"><strong>nCr = ${answer}</strong></div>
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   23. DIFFERENTIATION
+========================= */
+
+function calculateDifferentiation() {
+
+    let a = number("diffA");
+    let n = number("diffN");
+
+    let newCoefficient = a * n;
+    let newPower = n - 1;
+
+    document.getElementById("diffResult").innerHTML =
+    `
+    <div class="step">Original function = ${a}x<sup>${n}</sup></div>
+    <div class="step">Rule: d/dx(axⁿ) = an xⁿ⁻¹</div>
+    <div class="step">New coefficient = ${a} × ${n} = ${newCoefficient}</div>
+    <div class="step">New power = ${n} - 1 = ${newPower}</div>
+    <div class="step">
+    <strong>
+    Derivative = ${newCoefficient}x<sup>${newPower}</sup>
+    </strong>
+    </div>
+    `;
+
+}
+
+
+/* =========================
+   24. INTEGRATION
+========================= */
+
+function calculateIntegration() {
+
+    let a = number("intA");
+    let n = number("intN");
+
+    if (n === -1) {
+
+        document.getElementById("intResult").innerHTML =
+        "For n = -1, the result is a ln|x| + C.";
+
+        return;
+
+    }
+
+    let newPower = n + 1;
+
+    let newCoefficient = a / newPower;
+
+    document.getElementById("intResult").innerHTML =
+    `
+    <div class="step">Original function = ${a}x<sup>${n}</sup></div>
+    <div class="step">Rule: ∫axⁿdx = a/(n+1)xⁿ⁺¹ + C</div>
+    <div class="step">New power = ${n} + 1 = ${newPower}</div>
+    <div class="step">
+    <strong>
+    Integral = ${newCoefficient}x<sup>${newPower}</sup> + C
+    </strong>
+    </div>
+    `;
+
+}
+
+
+/* =========================
+   25. COMPLEX NUMBERS
+========================= */
+
+function calculateComplex() {
+
+    let a = number("complexA");
+    let b = number("complexB");
+
+    let c = number("complexC");
+    let d = number("complexD");
+
+    let real = a + c;
+    let imaginary = b + d;
+
+    let imaginaryText;
+
+    if (imaginary >= 0) {
+
+        imaginaryText = `+ ${imaginary}i`;
+
+    }
+
+    else {
+
+        imaginaryText = `- ${Math.abs(imaginary)}i`;
+
+    }
+
+    document.getElementById("complexResult").innerHTML =
+    `
+    <div class="step">
+    First number = ${a} + ${b}i
+    </div>
+
+    <div class="step">
+    Second number = ${c} + ${d}i
+    </div>
+
+    <div class="step">
+    Add real parts: ${a} + ${c} = ${real}
+    </div>
+
+    <div class="step">
+    Add imaginary parts: ${b} + ${d} = ${imaginary}
+    </div>
+
+    <div class="step">
+    <strong>
+    Answer = ${real} ${imaginaryText}
+    </strong>
+    </div>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
